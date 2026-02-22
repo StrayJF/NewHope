@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi personita favorita ❤️</title>
+    <style>
+        :root {
+            --romantico: #ff4d6d;
+            --pastel: #fff0f3;
+            --texto: #594157;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffe5ec;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Elementos flotantes (Flores y Corazones) */
+        .floating {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: float-up 6s linear infinite;
+            font-size: 24px;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 85%;
+            border: 5px solid #ffb3c1;
+            transition: all 0.5s ease;
+        }
+
+        /* Contenedor del Sticker */
+        .sticker-container {
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #sticker {
+            max-height: 100%;
+            transition: transform 0.3s;
+        }
+
+        h2 { color: var(--romantico); font-size: 1.2rem; margin-bottom: 5px; }
+        
+        .mensaje-box {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        #mensaje {
+            font-size: 1.1rem;
+            color: var(--texto);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .contador {
+            font-size: 0.8rem;
+            color: #ff85a1;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: var(--romantico);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.05); background: #c9184a; }
+        button:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+        /* Animación de "Pop" */
+        .pop { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pop {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <div class="contador" id="contador">Frase 1 de 30</div>
+        <div class="sticker-container">
+            <img id="sticker" class="pop" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzRlbW0zczY0dDBiMDI1cm1tZ3ZhYnVnbzIxbm85MzE2dDkxMnQ3diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif" alt="Sticker">
+        </div>
+        
+        <h2 id="titulo">Hola, mi vida ✨</h2>
+        
+        <div class="mensaje-box">
+            <p id="mensaje">Hoy quiero recordarte lo especial que eres para mí. Pulsa el botón para empezar...</p>
+        </div>
+
+        <button id="nextBtn" onclick="siguienteFrase()">Ver siguiente ❤️</button>
+    </div>
+
+    <script>
+        const frases = [
+            "Eres el motivo de mi sonrisa cada mañana. ☀️",
+            "Tu fuerza y valentía me inspiran todos los días. 💪",
+            "Recuerda que puedes con todo lo que te propongas. ✨",
+            "Eres mi persona favorita en todo el universo. 🌌",
+            "Tu sonrisa ilumina incluso los días más grises. 😊",
+            "No olvides lo mucho que te admiro por ser quien eres. 💎",
+            "Si te sientes cansada, mi abrazo siempre te espera. 🤗",
+            "Eres pura magia, nunca dejes de brillar. 🪄",
+            "Hoy va a ser un día increíble, ¡como tú! 🍭",
+            "Se que conquistaras el mundo entero!. 🌏",
+            "Eres mi mejor equipo y mi mejor compañía. 👫",
+            "Cada pequeño paso que das me hace sentir orgulloso. 📈",
+            "Eres la mujer más hermosa del mundo!. 🌹",
+            "Gracias por ser mi paz en medio del caos. 🕊️",
+            "¡Eres una campeona, no lo olvides jamás! 🏆",
+            "Tu felicidad es mi prioridad número uno... incluso si estamos lejos. 💖",
+            "Amo cada detalle de ti, hasta los más pequeñitos. 🎀",
+            "Eres inteligente, capaz y sumamente valiosa. 🧠✨",
+            "El mundo es un lugar mejor desde que tú estás en él. 🌸",
+            "¡Ánimo mi vida! Estoy contigo en cada paso. 👣",
+            "Eres mi refugio seguro y mi hogar. 🏠",
+            "Tómate un respiro, lo estás haciendo genial. 🌬️",
+            "Tus metas son grandes, pero tú eres gigante. 🚀",
+            "Eres el regalo más bonito que me ha dado la vida. 🎁",
+            "No hay reto que se te resista, ¡ve por ello! ⚔️",
+            "Amo compartir mis días y mis sueños contigo. 🌙",
+            "Eres mi pensamiento favorito en todo momento. 💌",
+            "Nunca olvides que tienes un corazón de oro. 💛",
+            "Eres mi alegría, mi motor y mi todo. 🔥",
+            "Y por último, pero no menos importante..."
+        ];
+
+        // Lista de Stickers (Gatitos, ositos, animalitos románticos)
+        const stickers = [
+            "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzRlbW0zczY0dDBiMDI1cm1tZ3ZhYnVnbzIxbm85MzE2dDkxMnQ3diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExODRwaHM3cDZ2NTR2eDNraXpkbG5oMTQ1djdubTljcHhsNXhrcWZpcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXFwc2NrZWRod2l3aTdxc3gyeGYwNHptdXlrOW1iM3hiNmpqdGN0dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wvYNSqBAMDVx8CEYkt/giphy.gif",
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjBld283MnkyYXNpMno1dzFidGF2bXk5ZWJnc2w1ZjU0MXJvMDRrbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2xjMzZzYmpqcWY1dXZyODNjOWc0ZjF0OG5xcWZ1d3N1dGJicDNlNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/f9EmXxglhdhAj1bo28/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzI0c2tlNDNmNXI5OWpoM2swbWJ2bWQ3a3JsaHpsZmh5Y29uMjk2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GKIiTfcyFthV6/giphy.gif",
+            "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnU3dzYxbnZkdWlmZHBjdWdyYWE1dXRnY3NtaHJ6MzBscHFiNHE2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MpeWJ9JyTyOm4/giphy.gif",
+            "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHh2eHZmdG1vZ2JuZGJjM2ozaXE1dXR6c25odDlkdTJod2FodGNlcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tTtZGmqwnUvZAlQAqE/giphy.gif",
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGpnMHBqeHN3dXlwajVhOTNjc2FicmJwdWZxa3Z5NHBxYjNhZmt5byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c3Q2EdrCKAsE8z94ZF/giphy.gif"
+        ];
+
+        let index = 0;
+
+        function siguienteFrase() {
+            const mensajeElem = document.getElementById('mensaje');
+            const stickerElem = document.getElementById('sticker');
+            const contadorElem = document.getElementById('contador');
+            const btn = document.getElementById('nextBtn');
+            const titulo = document.getElementById('titulo');
+
+            if (index < frases.length) {
+                // Actualizar texto y contador
+                mensajeElem.innerText = frases[index];
+                contadorElem.innerText = `Frase ${index + 1} de 30`;
+                
+                // Cambiar sticker (rotar entre los de la lista)
+                stickerElem.src = stickers[index % stickers.length];
+
+                // Animación Pop
+                mensajeElem.parentElement.classList.remove('pop');
+                stickerElem.classList.remove('pop');
+                void mensajeElem.offsetWidth; 
+                mensajeElem.parentElement.classList.add('pop');
+                stickerElem.classList.add('pop');
+
+                index++;
+                
+                if(index === frases.length) {
+                    btn.innerText = "¡Tengo algo más que decirte! ❤️";
+                }
+            } else {
+                // Final
+                titulo.innerText = "Lo más importante:";
+                mensajeElem.innerHTML = "<span style='font-size: 2rem; color: #ff4d6d;'>¡TE AMO MI VIDA! ❤️</span>";
+                stickerElem.src = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTljZTVuMHhhZm5xM3Zya21rZDFjejEzN3k5Y2dwd2FjdGtyZ2w2dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4nwpVtU1zyxan7Lq2F/giphy.gif";
+                contadorElem.innerText = "Para siempre";
+                btn.style.display = "none";
+                document.getElementById('card').style.borderColor = "#ff4d6d";
+            }
+        }
+
+        // Fondo animado de flores y gatos
+        const decoraciones = ['🌸', '🐱', '🌹', '🐾', '✨', '💖'];
+        function createDecoration() {
+            const el = document.createElement('div');
+            el.classList.add('floating');
+            el.innerText = decoraciones[Math.floor(Math.random() * decoraciones.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+        setInterval(createDecoration, 300);
+    </script>
+</body>
+</html>
